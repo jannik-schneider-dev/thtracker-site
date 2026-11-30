@@ -1,3 +1,0 @@
-var _sentryDebugIds,_sentryDebugIdIdentifier;void 0===_sentryDebugIds&&(_sentryDebugIds={});try{var stack=(new Error).stack;stack&&(_sentryDebugIds[stack]="f06e1f8f-ebe4-4c76-a3c5-822de7f65fb4",_sentryDebugIdIdentifier="sentry-dbid-f06e1f8f-ebe4-4c76-a3c5-822de7f65fb4")}catch(e){}
-var SENTRY_RELEASE;SENTRY_RELEASE={name: "TH Tracker", version: "1.5.9"};
-__d(function(g,r,i,a,m,e,d){"use strict";Object.defineProperty(e,'__esModule',{value:!0}),Object.defineProperty(e,"default",{enumerable:!0,get:function(){return o}});var t=r(d[0]),n=r(d[1]),c=r(d[2]),u=r(d[3]);function o(){const o=(0,t.c)(2),{id:s}=(0,n.useLocalSearchParams)();let f;return o[0]!==s?(f=(0,u.jsx)(c.CompareScreen,{target:{kind:"own",id:s}}),o[0]=s,o[1]=f):f=o[1],f}},789,[1070,1071,1218,290]);
