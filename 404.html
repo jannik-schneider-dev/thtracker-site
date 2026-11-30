@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta httpEquiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no" />
+    <title>TH Tracker</title>
+    <!-- The `react-native-web` recommended style reset: https://necolas.github.io/react-native-web/docs/setup/#root-element -->
+    <style id="expo-reset">
+      /* These styles make the body full-height */
+      html,
+      body {
+        height: 100%;
+      }
+      /* These styles disable body scrolling if you are using <ScrollView> */
+      body {
+        overflow: hidden;
+      }
+      /* These styles make the root element full-height */
+      #root {
+        display: flex;
+        height: 100%;
+        flex: 1;
+      }
+    </style>
+  <link rel="icon" href="/favicon.ico"/><link rel="preload" href="/_expo/static/css/web-4aa3c5a25b94a4c42e12f04831f87692.css" as="style">
+<link rel="stylesheet" href="/_expo/static/css/web-4aa3c5a25b94a4c42e12f04831f87692.css"><meta name="description" content="TH Tracker in the browser: max date, live timers, war, Clan War League, raid weekends, groups and all your Clash of Clans accounts. Unofficial fan app.">
+<meta name="theme-color" content="#2a62a8">
+<meta property="og:type" content="website">
+<meta property="og:title" content="TH Tracker">
+<meta property="og:description" content="Know when you'll be maxed. Never miss a war attack. Unofficial fan app.">
+<meta property="og:image" content="https://thtracker.jnik.dev/icon.png">
+<link rel="apple-touch-icon" href="/icon.png">
+<script>
+  // bio links of the old landing page (/?src=tiktok ...) keep reaching it, with their campaign tag
+  if (location.pathname === '/' && /[?&]src=/.test(location.search)) location.replace('/info/' + location.search);
+</script>
+<meta name="google-adsense-account" content="ca-pub-9751201245417170">
+</head>
+
+  <body>
+    <!-- Use static rendering with Expo Router to support running without JavaScript. -->
+    <noscript> You need to enable JavaScript to run this app. </noscript>
+    <!-- The root element for your Expo app. -->
+    <div id="root"></div>
+  <script src="/_expo/static/js/web/__expo-metro-runtime-a211b47187055e837b51d412a760fd93.js" defer></script><script src="/_expo/static/js/web/__common-a4fb68b8db21e3919bf924c84c6ec619.js" defer></script><script src="/_expo/static/js/web/index-08ee6cd0ade9bc9be3404ed5bc5d0fac.js" defer></script>
+</body>
+</html>

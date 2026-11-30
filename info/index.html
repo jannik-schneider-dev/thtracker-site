@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en-US">
+<head>
+<base href="/">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TH Tracker – App &amp; Legal Notice</title>
+<meta name="description" content="Unofficial fan app for Clash of Clans: max date, live timers, reminders, war and Clan War League, raid weekends and all your accounts. Free on Google Play.">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="en_US">
+<meta property="og:title" content="TH Tracker">
+<meta property="og:description" content="Know when you'll be maxed. Never miss a war attack. Unofficial fan app, free on Google Play.">
+<meta property="og:image" content="https://thtracker.jnik.dev/icon.png">
+<link rel="icon" href="icon.png">
+<style>
+  :root { color-scheme: light dark; --bg: #f6f7f9; --fg: #1d2330; --muted: #5b6475; --card: #fff; --line: #dde1e8; --accent: #2a62a8; --play: #2e7d32; --play-fg: #fff; }
+  @media (prefers-color-scheme: dark) { :root { --bg: #121a26; --fg: #e8ecf3; --muted: #9aa5b8; --card: #1a2433; --line: #2b384c; --accent: #6aa6ff; --play: #43a047; --play-fg: #fff; } }
+  body { margin: 0; background: var(--bg); color: var(--fg); font: 16px/1.6 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+  main { max-width: 760px; margin: 0 auto; padding: 32px 16px 64px; }
+  .logo { display: block; width: 96px; height: 96px; border-radius: 22px; }
+  h1 { font-size: 1.8rem; margin: 16px 0 4px; }
+  h2 { font-size: 1.2rem; margin: 32px 0 8px; }
+  .lead { font-size: 1.15rem; margin: 0 0 20px; }
+  .btn { display: inline-block; background: var(--play); color: var(--play-fg); text-decoration: none; font-weight: 600; font-size: 1.1rem; padding: 14px 28px; border-radius: 999px; }
+  .muted { color: var(--muted); font-size: .9rem; }
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 16px; }
+  ul { padding-left: 20px; }
+  a { color: var(--accent); }
+  a.btn { color: var(--play-fg); }
+</style>
+</head>
+<body>
+<main>
+  <img class="logo" src="icon.png" alt="" width="96" height="96">
+  <h1>TH Tracker</h1>
+  <p class="lead">Know when you'll be maxed. Never miss a war attack.</p>
+  <p><a id="play" class="btn" href="https://play.google.com/store/apps/details?id=com.jnik05.coctracker&amp;referrer=utm_source%3Dwebsite%26utm_medium%3Dlanding%26utm_campaign%3Dapp-page">Get it free on Google Play</a></p>
+  <p><a class="btn" style="background:#2f6fbe" href="/">Open in your browser</a></p>
+  <p class="muted">Android only for now. Free – no subscription, no pro version.</p>
+
+  <ul>
+    <li><strong>War:</strong> the attack log, open attacks, every Clan War League season, raid weekends and a reminder before the war ends.</li>
+    <li><strong>Upgrades:</strong> the max date for your Town Hall and your whole village, live timers and a ping when a builder is free.</li>
+    <li><strong>All accounts:</strong> main, alt and mini on one page, with home screen widgets.</li>
+  </ul>
+  <p>Your levels come straight from the game's data export – no typing. Gold Pass and events included. In 13 languages.</p>
+
+  <section id="de" lang="de" hidden>
+    <h2>Deutsch</h2>
+    <p>Wisse, wann dein Rathaus max ist – und verpasse keinen Kriegsangriff. Krieg und Clankriegsliga, Raid-Wochenenden, Max-Datum, Live-Timer und alle Accounts in einer App. Kostenlos bei Google Play, derzeit nur für Android.</p>
+    <p class="muted">TH Tracker ist eine inoffizielle Fan-App und steht in keiner Verbindung zu Supercell.</p>
+  </section>
+
+  <h2>Legal notice <span class="muted">(Impressum)</span></h2>
+  <p class="card">
+    Jannik Schneider<br>
+    Lohstraße 16<br>
+    94469 Deggendorf<br>
+    Germany<br>
+    Email: <a href="mailto:thtracker@jnik.dev">thtracker@jnik.dev</a>
+  </p>
+  <p><a href="impressum/">Impressum</a> · <a href="privacy/#en">Privacy policy</a> · <a href="delete-account/">Delete account</a></p>
+
+  <p class="muted">This material is unofficial and is not endorsed by Supercell. For more information see Supercell's Fan Content Policy: <a href="https://www.supercell.com/fan-content-policy">www.supercell.com/fan-content-policy</a>.</p>
+</main>
+<script>
+  // Bio links carry ?src=tiktok, ?src=instagram, ... - it goes into the Play link as utm_source,
+  // so the Play Console ("Tracked channels (UTM)") shows where store visitors and installs came from.
+  (function () {
+    var m = /[?&]src=([a-z0-9_-]{1,32})(?:&|$)/i.exec(location.search);
+    if (!m) return;
+    var ref = 'utm_source=' + m[1].toLowerCase() + '&utm_medium=social&utm_campaign=bio';
+    document.getElementById('play').href =
+      'https://play.google.com/store/apps/details?id=com.jnik05.coctracker&referrer=' + encodeURIComponent(ref);
+  })();
+  // The page speaks US English; German-language browsers also get a short German summary.
+  (function () {
+    var langs = navigator.languages || [navigator.language || ''];
+    for (var i = 0; i < langs.length; i++) {
+      if (/^de\b/i.test(langs[i])) { document.getElementById('de').hidden = false; break; }
+    }
+  })();
+</script>
+</body>
+</html>
