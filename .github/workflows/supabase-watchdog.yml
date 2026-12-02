@@ -1,0 +1,73 @@
+# Supabase watchdog (after the outage of 2026-12-02). Lives in the PUBLIC repo jannik-schneider-dev/thtracker-site as
+# .github/workflows/supabase-watchdog.yml (public repos have unlimited Actions minutes); the source is kept here in
+# scripts/release/supabase-watchdog.yml. build_web.py --into keeps the .github folder of that clone.
+#
+# Every 5 minutes it checks the login service (auth) and the app interface (rest). When both fail three times in a
+# row (one minute apart) it restarts the whole Supabase project through the Management API - at most once an hour
+# (no restart while another failed run is younger than 60 minutes) - and fails the run, so GitHub sends an e-mail.
+# Needs the repository secret SUPABASE_ACCESS_TOKEN (a Supabase personal access token, created and entered by Jannik).
+# The anon key below is the public key that every app and the website already ship.
+name: Supabase watchdog
+
+on:
+  schedule:
+    - cron: '*/5 * * * *'
+  workflow_dispatch:
+
+permissions:
+  actions: read
+
+concurrency:
+  group: supabase-watchdog
+  cancel-in-progress: false
+
+env:
+  PROJECT_REF: bzbzluyjiirpgedqmrac
+  SUPABASE_URL: https://bzbzluyjiirpgedqmrac.supabase.co
+  ANON_KEY: eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImJ6YnpsdXlqaWlycGdlZHFtcmFjIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTI2MDk3ODAsImV4cCI6MjEwODE4NTc4MH0.aJZDsL9T8V0OepgotH8BT0s5aBsZ1D6pQ730xnJvguU
+
+jobs:
+  watch:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Check login and app interface (3 tries, 1 minute apart)
+        id: health
+        run: |
+          ok=0
+          for i in 1 2 3; do
+            a=$(curl -s -m 20 -o /dev/null -w '%{http_code}' "$SUPABASE_URL/auth/v1/health" -H "apikey: $ANON_KEY" || true)
+            r=$(curl -s -m 20 -o /dev/null -w '%{http_code}' "$SUPABASE_URL/rest/v1/game_info?select=key&limit=1" -H "apikey: $ANON_KEY" -H "Authorization: Bearer $ANON_KEY" || true)
+            echo "try $i: auth $a, rest $r"
+            if [ "$a" = "200" ] && [ "$r" = "200" ]; then ok=1; break; fi
+            [ "$i" -lt 3 ] && sleep 60
+          done
+          echo "ok=$ok" >> "$GITHUB_OUTPUT"
+
+      - name: Restarted within the last hour?
+        id: guard
+        if: steps.health.outputs.ok == '0'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          since=$(date -u -d '60 minutes ago' +%Y-%m-%dT%H:%M:%SZ)
+          recent=$(gh run list -R "$GITHUB_REPOSITORY" --workflow supabase-watchdog.yml --status failure --limit 20 \
+            --json createdAt,databaseId -q "[.[] | select(.createdAt > \"$since\" and .databaseId != $GITHUB_RUN_ID)] | length")
+          echo "failed runs in the last hour: $recent"
+          echo "recent=$recent" >> "$GITHUB_OUTPUT"
+
+      - name: Restart the Supabase project
+        if: steps.health.outputs.ok == '0' && steps.guard.outputs.recent == '0'
+        env:
+          SUPABASE_ACCESS_TOKEN: ${{ secrets.SUPABASE_ACCESS_TOKEN }}
+        run: |
+          if [ -z "$SUPABASE_ACCESS_TOKEN" ]; then echo "secret SUPABASE_ACCESS_TOKEN is missing"; exit 1; fi
+          code=$(curl -s -o /dev/null -w '%{http_code}' -X POST "https://api.supabase.com/v1/projects/$PROJECT_REF/restart" \
+            -H "Authorization: Bearer $SUPABASE_ACCESS_TOKEN")
+          echo "restart requested: HTTP $code"
+
+      - name: Fail the run so GitHub sends an e-mail
+        if: steps.health.outputs.ok == '0'
+        run: |
+          echo "Supabase did not answer - restart requested (or skipped: another restart within the hour)."
+          exit 1
