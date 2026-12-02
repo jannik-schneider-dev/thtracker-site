@@ -44,6 +44,15 @@ jobs:
           done
           echo "ok=$ok" >> "$GITHUB_OUTPUT"
 
+      - name: Token check (manual runs only, reads the project, restarts nothing)
+        if: github.event_name == 'workflow_dispatch'
+        env:
+          SUPABASE_ACCESS_TOKEN: ${{ secrets.SUPABASE_ACCESS_TOKEN }}
+        run: |
+          code=$(curl -s -o /dev/null -w '%{http_code}' "https://api.supabase.com/v1/projects/$PROJECT_REF"             -H "Authorization: Bearer $SUPABASE_ACCESS_TOKEN")
+          echo "token check: HTTP $code"
+          [ "$code" = "200" ]
+
       - name: Restarted within the last hour?
         id: guard
         if: steps.health.outputs.ok == '0'
