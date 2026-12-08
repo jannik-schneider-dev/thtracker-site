@@ -1,0 +1,3 @@
+var _sentryDebugIds,_sentryDebugIdIdentifier;void 0===_sentryDebugIds&&(_sentryDebugIds={});try{var stack=(new Error).stack;stack&&(_sentryDebugIds[stack]="179e53fd-459b-4c36-a910-765c00ef0444",_sentryDebugIdIdentifier="sentry-dbid-179e53fd-459b-4c36-a910-765c00ef0444")}catch(e){}
+var SENTRY_RELEASE;SENTRY_RELEASE={name: "TH Tracker", version: "1.6.0"};
+__d(function(g,r,i,a,m,e,d){"use strict";Object.defineProperty(e,'__esModule',{value:!0}),Object.defineProperty(e,"default",{enumerable:!0,get:function(){return o}});var t=r(d[0]),n=r(d[1]),c=r(d[2]);function o(){const o=(0,t.c)(1);let u;return o[0]===Symbol.for("react.memo_cache_sentinel")?(u=(0,c.jsx)(n.FreeGiftsScreen,{}),o[0]=u):u=o[0],u}},817,[1076,1329,290]);
