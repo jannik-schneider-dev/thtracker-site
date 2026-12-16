@@ -3,6 +3,8 @@
 <head>
 <base href="/">
 <meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-Y/LHnGekp6hIkPI5e855wT3R/VXDrng9maqev3RrPcY=' 'sha256-YGLyRD9P2hh1Tybay87BM9aHXEO0M/7nXYLbi8561vE=' 'sha256-sIrBbJkbpd9jfK5w6shVwZWIOIdAVyKLkC3FHYTi+NY='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; img-src 'self' data: blob: https:; font-src 'self' data: https://fonts.gstatic.com; connect-src 'self' https://bzbzluyjiirpgedqmrac.supabase.co wss://bzbzluyjiirpgedqmrac.supabase.co https://eu.i.posthog.com https://eu-assets.i.posthog.com https://*.sentry.io; frame-src 'none'; media-src 'self' data: blob:; worker-src 'self' blob:; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
+<meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>TH Tracker – App &amp; Legal Notice</title>
 <meta name="description" content="Unofficial fan app for Clash of Clans: max date, live timers, reminders, war and Clan War League, raid weekends and all your accounts. Free on Google Play.">
@@ -28,6 +30,12 @@
   a { color: var(--accent); }
   a.btn { color: var(--play-fg); }
 </style>
+<script>
+  // no framing by other sites (clickjacking): GitHub Pages cannot send frame-ancestors / X-Frame-Options
+  if (window.top !== window.self) {
+    try { window.top.location.replace(window.location.href); } catch (e) { document.documentElement.style.display = 'none'; }
+  }
+</script>
 </head>
 <body>
 <main>

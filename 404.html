@@ -2,6 +2,8 @@
 <html lang="en">
   <head>
     <meta charset="utf-8" />
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-Y/LHnGekp6hIkPI5e855wT3R/VXDrng9maqev3RrPcY=' 'sha256-bjg+PJli7FY4OM2xIlsutWCa5VtEYH5fiVYHfOkMBVM=' https://pagead2.googlesyndication.com https://*.googlesyndication.com https://*.googleadservices.com https://*.googletagservices.com https://*.doubleclick.net https://*.google.com https://*.adtrafficquality.google https://*.gstatic.com https://fundingchoicesmessages.google.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; img-src 'self' data: blob: https:; font-src 'self' data: https://fonts.gstatic.com; connect-src 'self' https://bzbzluyjiirpgedqmrac.supabase.co wss://bzbzluyjiirpgedqmrac.supabase.co https://eu.i.posthog.com https://eu-assets.i.posthog.com https://*.sentry.io https://pagead2.googlesyndication.com https://*.googlesyndication.com https://*.googleadservices.com https://*.googletagservices.com https://*.doubleclick.net https://*.google.com https://*.adtrafficquality.google https://*.gstatic.com https://fundingchoicesmessages.google.com; frame-src https://pagead2.googlesyndication.com https://*.googlesyndication.com https://*.googleadservices.com https://*.googletagservices.com https://*.doubleclick.net https://*.google.com https://*.adtrafficquality.google https://*.gstatic.com https://fundingchoicesmessages.google.com; media-src 'self' data: blob:; worker-src 'self' blob:; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
+<meta name="referrer" content="strict-origin-when-cross-origin">
     <meta httpEquiv="X-UA-Compatible" content="IE=edge" />
     <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no" />
     <title>TH Tracker</title>
@@ -35,6 +37,12 @@
   // bio links of the old landing page (/?src=tiktok ...) keep reaching it, with their campaign tag
   if (location.pathname === '/' && /[?&]src=/.test(location.search)) location.replace('/info/' + location.search);
 </script>
+<script>
+  // no framing by other sites (clickjacking): GitHub Pages cannot send frame-ancestors / X-Frame-Options
+  if (window.top !== window.self) {
+    try { window.top.location.replace(window.location.href); } catch (e) { document.documentElement.style.display = 'none'; }
+  }
+</script>
 <meta name="google-adsense-account" content="ca-pub-9751201245417170">
 </head>
 
@@ -43,6 +51,6 @@
     <noscript> You need to enable JavaScript to run this app. </noscript>
     <!-- The root element for your Expo app. -->
     <div id="root"></div>
-  <script src="/_expo/static/js/web/__expo-metro-runtime-a211b47187055e837b51d412a760fd93.js" defer></script><script src="/_expo/static/js/web/__common-2f02a721238b887dfd1bee169c4ff8e6.js" defer></script><script src="/_expo/static/js/web/index-39323657cd46c36f2ce1aa8d7397f64a.js" defer></script>
+  <script src="/_expo/static/js/web/__expo-metro-runtime-a211b47187055e837b51d412a760fd93.js" defer></script><script src="/_expo/static/js/web/__common-06aee91a51885b92ad15ecc86ee228bd.js" defer></script><script src="/_expo/static/js/web/index-45c7dc0a5318596966b80fd7330b05de.js" defer></script>
 </body>
 </html>

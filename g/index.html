@@ -2,6 +2,8 @@
 <html lang="de">
 <head>
 <meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-Q/iAV/+UhW+yFvFzgY36QQEhnIvQvoki0TrJbk6G/TI=' 'sha256-Y/LHnGekp6hIkPI5e855wT3R/VXDrng9maqev3RrPcY='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; img-src 'self' data: blob: https:; font-src 'self' data: https://fonts.gstatic.com; connect-src 'self' https://bzbzluyjiirpgedqmrac.supabase.co wss://bzbzluyjiirpgedqmrac.supabase.co https://eu.i.posthog.com https://eu-assets.i.posthog.com https://*.sentry.io; frame-src 'none'; media-src 'self' data: blob:; worker-src 'self' blob:; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
+<meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex">
 <title>TH Tracker – Gruppe / Group</title>
@@ -22,6 +24,12 @@
   .btn.alt { background: #2f6fbe; color: #fff; }
   .hidden { display: none; }
 </style>
+<script>
+  // no framing by other sites (clickjacking): GitHub Pages cannot send frame-ancestors / X-Frame-Options
+  if (window.top !== window.self) {
+    try { window.top.location.replace(window.location.href); } catch (e) { document.documentElement.style.display = 'none'; }
+  }
+</script>
 </head>
 <body>
 <div class="card">
